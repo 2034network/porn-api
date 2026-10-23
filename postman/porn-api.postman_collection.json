@@ -1,0 +1,331 @@
+{
+ "info": {
+  "name": "Porn API (RapidAPI) \u2014 free XXX video search & embed",
+  "description": "Get a free key: https://rapidapi.com/Pornalizer/api/porn-api8 then set the rapidapi_key variable.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "rapidapi_key",
+   "value": "YOUR_RAPIDAPI_KEY"
+  },
+  {
+   "key": "rapidapi_host",
+   "value": "porn-api8.p.rapidapi.com"
+  }
+ ],
+ "item": [
+  {
+   "name": "Search videos",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/search?query=blonde&per_page=10",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "search"
+     ],
+     "query": [
+      {
+       "key": "query",
+       "value": "blonde"
+      },
+      {
+       "key": "per_page",
+       "value": "10"
+      }
+     ]
+    },
+    "description": "Keyword search; add tags, categories, performers, studios, orientation, min_duration, max_duration, sort, page."
+   }
+  },
+  {
+   "name": "Search by tags, popular, 10+ min",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/search?tags=anal&min_duration=600&sort=popular",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "search"
+     ],
+     "query": [
+      {
+       "key": "tags",
+       "value": "anal"
+      },
+      {
+       "key": "min_duration",
+       "value": "600"
+      },
+      {
+       "key": "sort",
+       "value": "popular"
+      }
+     ]
+    },
+    "description": "Tags are slugs from GET /tags."
+   }
+  },
+  {
+   "name": "Get one video",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/videos/7153684",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "videos",
+      "7153684"
+     ],
+     "query": []
+    },
+    "description": "Full metadata + permanent embed."
+   }
+  },
+  {
+   "name": "Related videos",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/videos/7153684/related?limit=12",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "videos",
+      "7153684",
+      "related"
+     ],
+     "query": [
+      {
+       "key": "limit",
+       "value": "12"
+      }
+     ]
+    },
+    "description": "Same performers first, then the most specific shared tags."
+   }
+  },
+  {
+   "name": "Random videos",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/videos/random?count=3&orientation=trans",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "videos",
+      "random"
+     ],
+     "query": [
+      {
+       "key": "count",
+       "value": "3"
+      },
+      {
+       "key": "orientation",
+       "value": "trans"
+      }
+     ]
+    },
+    "description": "1-10 random videos, same filters as search."
+   }
+  },
+  {
+   "name": "List tags",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/tags?per_page=50",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "tags"
+     ],
+     "query": [
+      {
+       "key": "per_page",
+       "value": "50"
+      }
+     ]
+    },
+    "description": "Every tag with its video count."
+   }
+  },
+  {
+   "name": "List categories",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/categories?per_page=50",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "categories"
+     ],
+     "query": [
+      {
+       "key": "per_page",
+       "value": "50"
+      }
+     ]
+    },
+    "description": ""
+   }
+  },
+  {
+   "name": "Find performers",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/performers?query=angela",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "performers"
+     ],
+     "query": [
+      {
+       "key": "query",
+       "value": "angela"
+      }
+     ]
+    },
+    "description": ""
+   }
+  },
+  {
+   "name": "List studios",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-RapidAPI-Key",
+      "value": "{{rapidapi_key}}"
+     },
+     {
+      "key": "X-RapidAPI-Host",
+      "value": "{{rapidapi_host}}"
+     }
+    ],
+    "url": {
+     "raw": "https://{{rapidapi_host}}/studios?per_page=50",
+     "protocol": "https",
+     "host": [
+      "{{rapidapi_host}}"
+     ],
+     "path": [
+      "studios"
+     ],
+     "query": [
+      {
+       "key": "per_page",
+       "value": "50"
+      }
+     ]
+    },
+    "description": ""
+   }
+  }
+ ]
+}

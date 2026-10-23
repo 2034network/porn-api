@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8"><title>Porn API embed demo</title>
+<!-- Demo only: never ship your RapidAPI key in public front-end code; call the API from your server. -->
+<input id="q" placeholder="Search…" value="blonde"> <button id="go">Search</button>
+<div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:12px"></div>
+<script type="module">
+  import { PornAPI } from '../js/porn-api.js';
+  const api = new PornAPI('YOUR_RAPIDAPI_KEY');
+  document.querySelector('#go').onclick = async () => {
+    const { results } = await api.search({ query: document.querySelector('#q').value, per_page: 6 });
+    document.querySelector('#grid').innerHTML = results.map(v => `<div><b>${v.title}</b>${v.embed.iframe}</div>`).join('');
+  };
+</script>

@@ -1,0 +1,20 @@
+[project]
+name = "porn-api"
+version = "1.0.0"
+description = "Python client for the Porn API (RapidAPI): free XXX / NSFW video search with permanent embed players"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+keywords = ["porn api", "xxx api", "nsfw api", "adult video api", "porn embed", "rapidapi"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Internet :: WWW/HTTP"]
+
+[project.urls]
+"RapidAPI listing" = "https://rapidapi.com/Pornalizer/api/porn-api8"
+Homepage = "https://adultembed.com/"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["porn_api"]
