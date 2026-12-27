@@ -68,6 +68,10 @@ Full docs and a live playground: **[rapidapi.com/Pornalizer/api/porn-api8](https
 - [`examples/telegram_random_post.py`](examples/telegram_random_post.py) — post a random video to a Telegram channel on a cron.
 - [`examples/embed_page.html`](examples/embed_page.html) — search box + embed grid.
 
+## Related
+- [RedGIFs Downloader](https://redgifs-downloader.com/) — our free web tool: save RedGIFs clips in HD with sound, images and whole galleries.
+- [RedGIFs Downloader API](https://rapidapi.com/Pornalizer/api/redgifs-downloader-api) — the same as JSON, including whole profiles. [Endpoints and quick start](https://redgifs-downloader.com/blog/redgifs-api/).
+
 ## 18+ only
 All content is adult. Show it only where it is legal and only to adults. Use the embeds as provided; don't rip or re-host the files.
 
